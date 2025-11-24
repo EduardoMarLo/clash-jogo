@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clash Quiz Royale</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-container">
+    <header id="top-bar">
+      <h1>Clash Quiz Royale</h1>
+      <p>Responda corretamente para lançar tropas e destruir a torre principal do inimigo!</p>
+    </header>
+
+    <!-- Arena vertical estilo Clash -->
+    <section id="arena">
+      <!-- Torres do inimigo (em cima) -->
+      <div id="enemy-towers" class="tower-group">
+        <div class="tower-slot">
+          <div class="tower" data-owner="enemy" data-id="left">
+            <div class="tower-body enemy-tower">
+              <div class="tower-crown">👑</div>
+            </div>
+            <div class="hp-bar">
+              <div class="hp-fill"></div>
+            </div>
+            <span class="hp-text"></span>
+          </div>
+        </div>
+        <div class="tower-slot">
+          <div class="tower main-tower" data-owner="enemy" data-id="center">
+            <div class="tower-body enemy-tower main">
+              <div class="tower-crown">👑</div>
+            </div>
+            <div class="hp-bar">
+              <div class="hp-fill"></div>
+            </div>
+            <span class="hp-text"></span>
+          </div>
+        </div>
+        <div class="tower-slot">
+          <div class="tower" data-owner="enemy" data-id="right">
+            <div class="tower-body enemy-tower">
+              <div class="tower-crown">👑</div>
+            </div>
+            <div class="hp-bar">
+              <div class="hp-fill"></div>
+            </div>
+            <span class="hp-text"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lanes, rio e pontes -->
+      <div id="lane">
+        <div class="lane-column lane-left"></div>
+        <div class="lane-column lane-center"></div>
+        <div class="lane-column lane-right"></div>
+        <div class="bridge bridge-top"></div>
+        <div class="bridge bridge-bottom"></div>
+      </div>
+
+      <!-- Torres do jogador (embaixo) -->
+      <div id="player-towers" class="tower-group">
+        <div class="tower-slot">
+          <div class="tower" data-owner="player" data-id="left">
+            <div class="tower-body player-tower">
+              <div class="tower-crown">⭐</div>
+            </div>
+            <div class="hp-bar">
+              <div class="hp-fill"></div>
+            </div>
+            <span class="hp-text"></span>
+          </div>
+        </div>
+        <div class="tower-slot">
+          <div class="tower main-tower" data-owner="player" data-id="center">
+            <div class="tower-body player-tower main">
+              <div class="tower-crown">⭐</div>
+            </div>
+            <div class="hp-bar">
+              <div class="hp-fill"></div>
+            </div>
+            <span class="hp-text"></span>
+          </div>
+        </div>
+        <div class="tower-slot">
+          <div class="tower" data-owner="player" data-id="right">
+            <div class="tower-body player-tower">
+              <div class="tower-crown">⭐</div>
+            </div>
+            <div class="hp-bar">
+              <div class="hp-fill"></div>
+            </div>
+            <span class="hp-text"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD embaixo da arena -->
+    <section id="hud">
+      <div id="mana-container">
+        <div class="mana-box">
+          <div class="mana-label">
+            <span class="mana-title">Mana Jogador</span>
+            <span id="player-mana-text"></span>
+          </div>
+          <div class="mana-bar">
+            <div id="player-mana-fill"></div>
+          </div>
+        </div>
+
+        <div class="mana-box">
+          <div class="mana-label">
+            <span class="mana-title">Mana Inimigo</span>
+            <span id="enemy-mana-text"></span>
+          </div>
+          <div class="mana-bar">
+            <div id="enemy-mana-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="bottom-panels">
+        <div id="question-box">
+          <h3>Quiz – Present Perfect (yet / already / for / since)</h3>
+          <p id="question-text">Clique em "Nova Pergunta" para começar a partida!</p>
+          <div id="answers"></div>
+          <button id="next-question-btn">Nova Pergunta</button>
+        </div>
+
+        <div id="log-box">
+          <h3>Eventos da Partida</h3>
+          <div id="log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela de fim de jogo -->
+    <div id="end-screen" class="hidden">
+      <div id="end-screen-content">
+        <h2 id="end-title"></h2>
+        <p id="end-message"></p>
+        <button id="restart-btn">Jogar novamente</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #3949ab 0, #1b1842 40%, #060712 100%);
+  color: #f5f5f5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+#game-container {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topo */
+#top-bar {
+  text-align: center;
+  padding: 10px 12px;
+  background: linear-gradient(90deg, #2196f3, #42a5f5);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.4);
+}
+
+#top-bar h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
+#top-bar p {
+  font-size: 0.8rem;
+  opacity: 0.95;
+}
+
+/* Arena vertical */
+#arena {
+  position: relative;
+  height: 520px;
+  padding: 6px 10px;
+  background: radial-gradient(circle at center, #2e7d32 0, #1b5e20 50%, #0b3d12 100%);
+}
+
+/* Área central: rio + caminho */
+#lane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 65%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  background:
+    /* faixas laterais (grama) */
+    linear-gradient(to bottom,
+      #2e7d32 0%,
+      #2e7d32 20%,
+      #8d6e63 20%,
+      #8d6e63 25%,
+      #1565c0 25%,
+      #1565c0 75%,
+      #8d6e63 75%,
+      #8d6e63 80%,
+      #2e7d32 80%,
+      #2e7d32 100%
+    );
+}
+
+/* linhas de lanes */
+.lane-column {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  opacity: 0.7;
+}
+
+.lane-left { left: 33%; }
+.lane-center { left: 50%; opacity: 0.3; }
+.lane-right { left: 67%; }
+
+/* Pontes */
+.bridge {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 10%;
+  background: repeating-linear-gradient(
+    90deg,
+    #6d4c41 0,
+    #6d4c41 10px,
+    #5d4037 10px,
+    #5d4037 20px
+  );
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  z-index: 2;
+}
+
+.bridge-top { top: 22%; }
+.bridge-bottom { top: 72%; }
+
+/* Grupos de torres */
+.tower-group {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  z-index: 3;
+}
+
+#enemy-towers {
+  top: 0;
+  margin-bottom: 8px;
+}
+
+#player-towers {
+  position: absolute;
+  bottom: 6px;
+  left: 10px;
+  right: 10px;
+}
+
+/* Torres */
+.tower-slot {
+  display: flex;
+  justify-content: center;
+}
+
+.tower {
+  width: 100%;
+  max-width: 100px;
+  text-align: center;
+  font-size: 0.7rem;
+}
+
+.tower-body {
+  position: relative;
+  height: 55px;
+  border-radius: 12px 12px 6px 6px;
+  margin: 0 auto 4px;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+/* estilos das cores das torres */
+.enemy-tower {
+  background: linear-gradient(180deg, #f44336, #b71c1c);
+  border: 2px solid #ffebee;
+}
+
+.player-tower {
+  background: linear-gradient(180deg, #42a5f5, #1565c0);
+  border: 2px solid #e3f2fd;
+}
+
+.tower-body.main {
+  height: 70px;
+  border-width: 3px;
+}
+
+/* “telhado” / coroa */
+.tower-crown {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffc107;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.6);
+}
+
+/* HP */
+.hp-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.hp-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #66bb6a, #43a047);
+  transition: width 0.25s ease;
+}
+
+.hp-text {
+  font-size: 0.65rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+}
+
+/* Unidades (tropas) */
+.unit {
+  position: absolute;
+  width: 52px;
+  height: 24px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  opacity: 0.97;
+  z-index: 5;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+}
+
+/* Player vem de baixo pra cima */
+.unit.player {
+  background: linear-gradient(90deg, #29b6f6, #0288d1);
+  border: 1px solid #b3e5fc;
+  box-shadow: 0 4px 10px rgba(3, 169, 244, 0.6);
+  animation: move-player 3s linear forwards;
+  top: calc(100% + 40px);
+}
+
+/* Inimigo vem de cima pra baixo */
+.unit.enemy {
+  background: linear-gradient(90deg, #ef5350, #c62828);
+  border: 1px solid #ffcdd2;
+  box-shadow: 0 4px 10px rgba(244, 67, 54, 0.7);
+  animation: move-enemy 3s linear forwards;
+  top: -40px;
+}
+
+@keyframes move-player {
+  from { transform: translate(-50%, 0); }
+  to { transform: translate(-50%, -640px); }
+}
+
+@keyframes move-enemy {
+  from { transform: translate(-50%, 0); }
+  to { transform: translate(-50%, 640px); }
+}
+
+/* HUD */
+#hud {
+  background: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(9,9,20,0.95));
+  padding: 8px 10px 10px;
+  border-top: 2px solid rgba(0,0,0,0.7);
+}
+
+#mana-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+}
+
+.mana-box {
+  flex: 1;
+}
+
+.mana-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.mana-title {
+  font-weight: 600;
+}
+
+.mana-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+#player-mana-fill,
+#enemy-mana-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+#player-mana-fill {
+  background: linear-gradient(90deg, #29b6f6, #0288d1);
+}
+
+#enemy-mana-fill {
+  background: linear-gradient(90deg, #ab47bc, #8e24aa);
+}
+
+/* Painéis inferiores */
+#bottom-panels {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.78rem;
+}
+
+#question-box,
+#log-box {
+  flex: 1;
+  background: rgba(15, 17, 36, 0.98);
+  border-radius: 10px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#question-box h3,
+#log-box h3 {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+#question-text {
+  min-height: 32px;
+  font-size: 0.78rem;
+}
+
+#answers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.answer-btn {
+  padding: 6px 8px;
+  border-radius: 999px;
+  border: none;
+  background: #3949ab;
+  color: #fff;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+}
+
+.answer-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  background: #5c6bc0;
+}
+
+.answer-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  box-shadow: none;
+}
+
+#next-question-btn {
+  margin-top: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: none;
+  background: #ffb300;
+  color: #212121;
+  font-weight: 600;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+#next-question-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Log */
+#log {
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.log-entry {
+  margin-bottom: 2px;
+  opacity: 0.9;
+}
+
+/* Tela final */
+#end-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+#end-screen.hidden {
+  display: none;
+}
+
+#end-screen-content {
+  background: #1a2238;
+  padding: 16px 20px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.18);
+  max-width: 320px;
+}
+
+#end-title {
+  margin-bottom: 6px;
+  font-size: 1.2rem;
+}
+
+#end-message {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+#restart-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: none;
+  background: #43a047;
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Responsivo */
+@media (max-height: 650px) {
+  #arena {
+    height: 440px;
+  }
+}
+
+@media (max-width: 420px) {
+  #game-container {
+    max-width: 100%;
+  }
+  #arena {
+    height: 480px;
+  }
+  #bottom-panels {
+    flex-direction: column;
+  }
+}
